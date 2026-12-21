@@ -65,7 +65,7 @@
     "video-use"
   ],
   "generated_by": "scripts/generate-manifest.py \u2014 do not hand-edit",
-  "opt_in_count": 51,
+  "opt_in_count": 52,
   "review_count": 26,
   "schema_version": 1,
   "shared_layer_skills": [
@@ -89,7 +89,7 @@
     "ship",
     "skill-creator-official"
   ],
-  "skill_count": 140,
+  "skill_count": 141,
   "skills": {
     "ab-test-setup": {
       "activation": "opt-in",
@@ -319,6 +319,41 @@
       "shared_layer_refs": 0,
       "tools_note": "Referenced only \u2014 install.sh installs files, never external tools.",
       "tools_referenced": []
+    },
+    "android-phone-control": {
+      "activation": "opt-in",
+      "claude_code_refs": 0,
+      "description": "Set up and drive a dedicated Android phone as an agent-controlled device from a host computer over adb: host tools, phone apps, the exact settings checklist (developer options, USB debugging, stay-awake, screen timeout, battery-protection charge cap), carrier/OEM bloat cleanup via pm disable-user, and the proven control patterns \u2014 serial-safe targeting, uiautomator dump \u2192 bounds \u2192 tap-center, ADBKeyboard base64 text entry, foreground verification, and a single-driver lock so parallel agents never fight over one phone. Use when asked to control an Android phone, automate an app on a real device, set up a phone for agent use, reconnect a test phone, or hand a phone-automation setup to another agent.",
+      "env_or_keys": [],
+      "files": {
+        "file_count": 2,
+        "ships_executable_files": false,
+        "skill_md": true,
+        "skill_yaml": true
+      },
+      "flags": {
+        "can_deploy": false,
+        "can_send": false,
+        "can_spend": false,
+        "controls_machine": false,
+        "creates_state": false,
+        "needs_key": false,
+        "scheduled": true
+      },
+      "gate_reasons": [
+        "scheduled"
+      ],
+      "macos_signals": [
+        "brew",
+        "macos"
+      ],
+      "shared_layer_refs": 0,
+      "tools_note": "Referenced only \u2014 install.sh installs files, never external tools.",
+      "tools_referenced": [
+        "android-platform-tools",
+        "node",
+        "scrcpy"
+      ]
     },
     "animate": {
       "activation": "safe",
@@ -1537,7 +1572,7 @@
       "description": "Reverse-engineer ANY binary, bundle, distributable, OR the private API of a website you're logged into. Binaries \u2014 compiled native (.exe/.dll/.so/.dylib/Mach-O), JVM (.jar/.apk/.dex), .NET (.dll/.exe IL), iOS (.ipa), browser extensions (.crx/.xpi), WebAssembly (.wasm), Python bytecode (.pyc), React Native Hermes (.hbc), JS bundles, firmware blobs, installers (.deb/.rpm/.dmg/.msi). Websites \u2014 record a real logged-in session to HAR (incl. the log-out/log-in auth handshake), distill it, and generate a typed TypeScript client + MCP server. Routes to the correct tool per artifact class \u2014 Ghidra is just one tool in the kit. Use when the user says decompile, disassemble, reverse-engineer, RE, \\\"look inside this binary/app/extension/firmware\\\", \\\"make an API/MCP server for this website\\\", \\\"capture the network calls this site makes\\\", HAR, triage malware, audit a binary for vulns, diff functions across versions, or port a closed-source thing to a CLI. Does NOT debug or pentest live websites \u2014 for debugging route to /debug or /chrome.",
       "env_or_keys": [],
       "files": {
-        "file_count": 10,
+        "file_count": 14,
         "ships_executable_files": true,
         "skill_md": true,
         "skill_yaml": true

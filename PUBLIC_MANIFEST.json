@@ -130,6 +130,8 @@
     "skills/andrew-kane-gem-writer/references/resources.md",
     "skills/andrew-kane-gem-writer/references/testing-patterns.md",
     "skills/andrew-kane-gem-writer/skill.yaml",
+    "skills/android-phone-control/SKILL.md",
+    "skills/android-phone-control/skill.yaml",
     "skills/animate/RECIPES.md",
     "skills/animate/SKILL.md",
     "skills/animate/skill.yaml",
@@ -983,5 +985,5 @@
     "templates/TOOLS.md",
     "templates/USER.md"
   ],
-  "file_count": 981
+  "file_count": 983
 }

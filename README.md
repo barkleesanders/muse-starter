@@ -74,7 +74,7 @@ installer contract with `bash scripts/check-installer.sh` and
 
 ## What's inside
 
-- **140 skills** — engineering workflows (`carmack`, `debug`, `ship`), research,
+- **141 skills** — engineering workflows (`carmack`, `debug`, `ship`), research,
   government accountability (`gov`), marketing, SEO, mobile, and more. Each skill is a `SKILL.md`
   plus a generated `skill.yaml` descriptor, which is what Muse's skill
   search reads, plus supporting `references/`, `scripts/`, `tools/`, and

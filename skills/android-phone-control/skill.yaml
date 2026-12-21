@@ -1,0 +1,5 @@
+name: "android_phone_control"
+title: "Android Phone Control"
+description: "Set up and drive a dedicated Android phone as an agent-controlled device from a host computer over adb: host tools, phone apps, the exact settings checklist (developer options, USB debugging, stay-awake, screen timeout, battery-protection charge cap), carrier/OEM bloat cleanup via pm disable-user, and the proven control patterns — serial-safe targeting, uiautomator dump → bounds → tap-center, ADBKeyboard base64 text entry, foreground verification, and a single-driver lock so parallel agents never fight over one phone. Use when asked to control an Android phone, automate an app on a real device, set up a phone for agent use, reconnect a test phone, or hand a phone-automation setup to another agent."
+category: "Work and knowledge"
+include_in_prompt: false
