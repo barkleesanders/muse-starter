@@ -594,7 +594,7 @@
     "betterauth": {
       "activation": "opt-in",
       "claude_code_refs": 0,
-      "description": ">- Stand up, migrate to, or debug Better Auth on Cloudflare Workers + D1 \u2014 the auth stack behind improvebayarea.com and example.com. Use when building auth into a NEW site from scratch (ordered greenfield path + the verified core D1 schema), when adding auth to an existing Worker, migrating off a hosted provider, wiring Google/Apple social sign-in, adding passkeys/2FA/magic-link/email-OTP, writing a plugin's D1 migration, or debugging \\\"Invalid token\\\", \\\"account_not_linked\\\", a native iOS sign-in that fails after the OAuth sheet succeeds, a social button that won't appear inside a Capacitor webview, a \\\"Turn on two-factor\\\" button that does nothing, a passkey ceremony that reports \\\"cancelled or timed out\\\", or a CORRECT password that reports the session did not stick. Encodes the traps that cost real deploy cycles on both sites, each with the probe that proves it.",
+      "description": ">- Stand up, migrate to, or debug Better Auth on Cloudflare Workers + D1 \u2014 the auth stack behind site-a.example.com and example.com. Use when building auth into a NEW site from scratch (ordered greenfield path + the verified core D1 schema), when adding auth to an existing Worker, migrating off a hosted provider, wiring Google/Apple social sign-in, adding passkeys/2FA/magic-link/email-OTP, writing a plugin's D1 migration, or debugging \\\"Invalid token\\\", \\\"account_not_linked\\\", a native iOS sign-in that fails after the OAuth sheet succeeds, a social button that won't appear inside a Capacitor webview, a \\\"Turn on two-factor\\\" button that does nothing, a passkey ceremony that reports \\\"cancelled or timed out\\\", or a CORRECT password that reports the session did not stick. Encodes the traps that cost real deploy cycles on both sites, each with the probe that proves it.",
       "env_or_keys": [
         "APPLE_CLIENT_SECRET",
         "BETTER_AUTH_SECRET",
@@ -666,7 +666,7 @@
     "capacitor-ios": {
       "activation": "opt-in",
       "claude_code_refs": 1,
-      "description": ">- Phased super-skill that turns a web app (improvebayarea.com or any Cloudflare Workers / SPA / PWA site) into a store-ready native iOS app with Capacitor \u2014 end to end. Use when the user wants to \\\"make this an iOS app\\\", \\\"wrap the site\\\", \\\"ship improvebayarea to the App Store\\\", add camera/geolocation/push to a web app, set up live web updates without App Store resubmission, build/run/test the app on the iOS Simulator, or asks how the web\u2194app update loop works. Detects the active phase and loads only that phase's reference file, the way /code loads only the relevant mode. Orchestrates the installed Capgo 48 capacitor-skills, awesome-ionic-mcp, XcodeBuildMCP + /xcode-test, /ios-ship (greenlight + privacy manifest), context7, sosumi, app-store-screenshots and aso-audit. Triggers: \\\"capacitor\\\", \\\"wrap web app\\\", \\\"make it an iOS app\\\", \\\"ship to app store\\\", \\\"live updates / OTA\\\", \\\"Capgo\\\".",
+      "description": ">- Phased super-skill that turns a web app (example.com or any Cloudflare Workers / SPA / PWA site) into a store-ready native iOS app with Capacitor \u2014 end to end. Use when the user wants to \\\"make this an iOS app\\\", \\\"wrap the site\\\", \\\"ship my site to the App Store\\\", add camera/geolocation/push to a web app, set up live web updates without App Store resubmission, build/run/test the app on the iOS Simulator, or asks how the web\u2194app update loop works. Detects the active phase and loads only that phase's reference file, the way /code loads only the relevant mode. Orchestrates the installed Capgo 48 capacitor-skills, awesome-ionic-mcp, XcodeBuildMCP + /xcode-test, /ios-ship (greenlight + privacy manifest), context7, sosumi, app-store-screenshots and aso-audit. Triggers: \\\"capacitor\\\", \\\"wrap web app\\\", \\\"make it an iOS app\\\", \\\"ship to app store\\\", \\\"live updates / OTA\\\", \\\"Capgo\\\".",
       "env_or_keys": [],
       "files": {
         "file_count": 7,
@@ -805,7 +805,7 @@
     "chromeapi": {
       "activation": "safe",
       "claude_code_refs": 0,
-      "description": "Capture a site's internal API routes from your REAL logged-in Chrome and replay them browserless (kuri/unbrowse-style, all local). The deeper-level API layer on top of fcdp. Invoke as /chromeapi when the user wants to record the XHR/fetch calls a page makes and re-fire them as plain HTTP with their real cookies \u2014 no browser, no telemetry. /chrome (fcdp) remains the tool for ordinary page driving.",
+      "description": "Capture a site's internal API routes from your REAL logged-in Chrome and replay them browserless (kuri/unbrowse-style, all local). The deeper-level API layer on top of your browser-automation CLI. Invoke as /chromeapi when the user wants to record the XHR/fetch calls a page makes and re-fire them as plain HTTP with their real cookies \u2014 no browser, no telemetry. /chrome (your browser-automation CLI) remains the tool for ordinary page driving.",
       "env_or_keys": [],
       "files": {
         "file_count": 2,
@@ -995,7 +995,7 @@
     },
     "code": {
       "activation": "opt-in",
-      "claude_code_refs": 28,
+      "claude_code_refs": 26,
       "description": "Universal engineering agent: build features, fix bugs, deep debugging, and secure authentication flows including passkeys, TOTP/2FA, passwordless accounts, and session freshness. Covers planning, code review, implementation, git safety, browser automation, task tracking, Codex review and rescue, and web research. Invoke with /code for all engineering work (/carmack is an alias).",
       "env_or_keys": [
         "CLOUDFLARE_API_TOKEN"
@@ -1023,7 +1023,6 @@
         "controls_machine"
       ],
       "macos_signals": [
-        "applescript",
         "brew",
         "homebrew",
         "launchd",
@@ -1481,7 +1480,7 @@
     },
     "debug": {
       "activation": "opt-in",
-      "claude_code_refs": 8,
+      "claude_code_refs": 6,
       "description": "Quick debugging patterns and known production failure traps, including passkey, TOTP/2FA, passwordless-account, session-freshness, reauthentication, and recovery-code failures. Use for common production and account-security issues.",
       "env_or_keys": [
         "BREVO_API_KEY"
@@ -1509,7 +1508,6 @@
         "controls_machine"
       ],
       "macos_signals": [
-        "applescript",
         "brew",
         "homebrew",
         "launchd",
@@ -1780,7 +1778,7 @@
     "docuseal-cli": {
       "activation": "review",
       "claude_code_refs": 0,
-      "description": "Use `dscli` for ALL DocuSeal work \u2014 uploading templates, placing fields, creating submissions, sharing signing URLs. The CLI bakes in workarounds for DocuSeal's quirks (silent page-drop on /templates/pdf, submission field-state caching at create time, immediate-email-on-create traps, default_value bleed). Triggers on \\\"docuseal\\\", \\\"dscli\\\", \\\"send a signature request\\\", \\\"create a signing form\\\", anything involving DocuSeal templates or submissions.",
+      "description": "Use `your-dscli` for ALL DocuSeal work \u2014 uploading templates, placing fields, creating submissions, sharing signing URLs. The CLI bakes in workarounds for DocuSeal's quirks (silent page-drop on /templates/pdf, submission field-state caching at create time, immediate-email-on-create traps, default_value bleed). Triggers on \\\"docuseal\\\", \\\"your-dscli\\\", \\\"send a signature request\\\", \\\"create a signing form\\\", anything involving DocuSeal templates or submissions.",
       "env_or_keys": [
         "DOCUSEAL_API_KEY"
       ],
@@ -2187,7 +2185,7 @@
     "gov": {
       "activation": "opt-in",
       "claude_code_refs": 0,
-      "description": "Use for stalled bureaucratic problems that need authority mapping, regulatory citations, exact forms, and escalation paths across local, state, or federal agencies. Do not use for simple SF311, public records, VA claim, Medicaid audit, emergency, or pure legal-advice requests.",
+      "description": "Use for stalled bureaucratic problems that need authority mapping, regulatory citations, exact forms, and escalation paths across local, state, or federal agencies. Do not use for simple SF311, public records, benefits claim, Medicaid audit, emergency, or pure legal-advice requests.",
       "env_or_keys": [],
       "files": {
         "file_count": 6,
@@ -2256,7 +2254,7 @@
     "hono": {
       "activation": "opt-in",
       "claude_code_refs": 0,
-      "description": ">- Build, structure, and ship web apps/sites with the Hono framework \u2014 the the user default for new sites and for converting React SPAs to SSR. Use when the user wants to create a Hono app, convert/remake a site in Hono, add SSR + islands on Cloudflare Workers, set up Hono routing/middleware/JSX, choose between hono/jsx (server) and hono/jsx/dom (client), wire the Vite build, or asks \\\"is this Hono\\\", \\\"make it Hono\\\", \\\"Hono SSR\\\", \\\"Hono on Workers\\\", \\\"@hono/jsx\\\", \\\"islands\\\", \\\"hono framework\\\". Loads current, verified Hono API patterns so you leverage the framework fully instead of guessing from memory.",
+      "description": ">- Build, structure, and ship web apps/sites with the Hono framework \u2014 the user default for new sites and for converting React SPAs to SSR. Use when the user wants to create a Hono app, convert/remake a site in Hono, add SSR + islands on Cloudflare Workers, set up Hono routing/middleware/JSX, choose between hono/jsx (server) and hono/jsx/dom (client), wire the Vite build, or asks \\\"is this Hono\\\", \\\"make it Hono\\\", \\\"Hono SSR\\\", \\\"Hono on Workers\\\", \\\"@hono/jsx\\\", \\\"islands\\\", \\\"hono framework\\\". Loads current, verified Hono API patterns so you leverage the framework fully instead of guessing from memory.",
       "env_or_keys": [],
       "files": {
         "file_count": 7,
@@ -3888,7 +3886,7 @@
     "sf311": {
       "activation": "review",
       "claude_code_refs": 1,
-      "description": "| DOGE Service (Digital Operations for Government Enforcement) for San Francisco 311. Relentlessly identifies, reports, and forces action on city issues. Use when: - User wants to report a city issue in San Francisco (pothole, graffiti, dumping, etc.) - User mentions SF311, 311, or asks about city services in SF - User provides a photo of an issue and wants it reported - User asks about abandoned vehicles, blight, or code violations in SF - Keywords: \\\"report pothole\\\", \\\"sf311\\\", \\\"graffiti\\\", \\\"illegal dumping\\\", \\\"abandoned car SF\\\" Don't use when: - Issue is on private property \u2192 Different jurisdiction, may need building dept or police - Issue is on federal land (Presidio, Golden Gate) \u2192 Use National Park Service - Emergency situation \u2192 Call 911, not 311 - Issue is outside San Francisco \u2192 Use that city's 311 or doge-records for general gov - User wants FOIA/records request \u2192 Use doge-records skill instead",
+      "description": "| DOGE Service (Digital Operations for Government Enforcement) for San Francisco 311. Relentlessly identifies, reports, and forces action on city issues. Use when: - User wants to report a city issue in San Francisco (pothole, graffiti, dumping, etc.) - User mentions SF311, 311, or asks about city services in SF - User provides a photo of an issue and wants it reported - User asks about abandoned vehicles, blight, or code violations in SF - Keywords: \\\"report pothole\\\", \\\"sf311\\\", \\\"graffiti\\\", \\\"illegal dumping\\\", \\\"abandoned car SF\\\" Don't use when: - Issue is on private property \u2192 Different jurisdiction, may need building dept or police - Issue is on federal land (Presidio, Golden Gate) \u2192 Use National Park Service - Emergency situation \u2192 Call 911, not 311 - Issue is outside San Francisco \u2192 Use that city's 311 or doge-records for general gov - User wants public-records/records request \u2192 Use doge-records skill instead",
       "env_or_keys": [
         "CLERK_TOKEN"
       ],
@@ -4394,7 +4392,7 @@
     "zi-search": {
       "activation": "safe",
       "claude_code_refs": 0,
-      "description": "Free-only ZoomInfo company search via zi-search CLI (lookup IDs, search companies, find similar). Use for AIVA GTM company lists, ICP sizing, TAM counts, industry/metro/tech filter resolution. Commands: zi-search lookup / search / similar. Never enrich. Never contacts, intent, scoops, news, research, or raw. Trigger on ZoomInfo company search, GTM company lists, ICP, firmographics, \\\"how many companies like X\\\".",
+      "description": "Free-only ZoomInfo company search via zi-search CLI (lookup IDs, search companies, find similar). Use for GTM company lists, ICP sizing, TAM counts, industry/metro/tech filter resolution. Commands: zi-search lookup / search / similar. Never enrich. Never contacts, intent, scoops, news, research, or raw. Trigger on ZoomInfo company search, GTM company lists, ICP, firmographics, \\\"how many companies like X\\\".",
       "env_or_keys": [],
       "files": {
         "file_count": 2,

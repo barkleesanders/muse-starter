@@ -1,12 +1,10 @@
 # Records Request as Reusable Roadmap
 
-**Born:** 2026-08-26, NY Correction Law § 508 jail-to-hospital psychiatric transfer campaign.
-**Objective that produced it:** *"send a record request out to those people about how they handle it
-so they have to expose how the process works for anyone they get approved and transfer under it —
-so they basically tell us everything we need to do to get a successful transfer for anyone in a
-similar situation."*
+**Born:** 2026-08-26, from a campaign about a rarely used statutory transfer process.
+**Objective that produced it:** get the agencies to expose how the process works for anyone approved
+under it, so that anyone in a similar situation knows what a successful request requires.
 
-The ask was not "get me my brother's file." It was **"make the agency publish its own operating
+The ask was not "get me one person's file." It was **"make the agency publish its own operating
 manual for a statute it is barely using."** That reframing is the whole method, and it generalizes
 to any statutory right that exists on paper but is administered invisibly.
 
@@ -18,7 +16,7 @@ Three deliberate choices, each of which removes a standard agency escape hatch:
 
 1. **Seek NO personally identifying information.** Every item asks for policies, blank exemplar
    forms, acceptance criteria, guidance, and aggregate statistics. Nothing names an individual.
-   → the privacy exemption (NY POL § 87(2)(b), federal FOIA (b)(6)) is **off the board entirely**,
+   → the privacy exemption (NY POL § 87(2)(b), 5 USC §552(b)(6)) is **off the board entirely**,
    and no HIPAA authorization is needed. The subject's own records are a *separate request on a
    separate track* — never mix them.
 2. **Blank/exemplar forms, never completed ones.** Same reason. "Produce a blank copy of the
@@ -33,7 +31,7 @@ Three deliberate choices, each of which removes a standard agency escape hatch:
 
 **Both outcomes are useful. That is the point.** Design so you cannot lose.
 
-Federal analog: 5 U.S.C. § 552(a)(3) + the agency's own FOIA regs; a "no responsive records"
+Federal analog: 5 U.S.C. § 552(a)(3) + the agency's own records-access regs; a "no responsive records"
 determination is an appealable, citable admission.
 
 ---
@@ -46,13 +44,13 @@ with. Filing against them can undercut the negotiation.
 **The move:** file the *same* request to **peer agencies with identical statutory duties and no
 stake in your matter**, plus the **state-level agency that supervises all of them**.
 
-Example: in one campaign the primary custodian (a county sheriff) was held while counsel
+Example: in one campaign the primary custodian (a county office) was held while counsel
 negotiated. The request instead went to:
 
 | Tier | Custodian | Why |
 |---|---|---|
-| State — accepting agency | the state mental-health authority | decides who gets admitted; holds the criteria |
-| State — oversight | the state corrections-oversight commission | sets the jail standards AND receives the incident reports |
+| State — accepting agency | the state agency that accepts applicants | decides who gets admitted; holds the criteria |
+| State — oversight | the state oversight commission | sets the standards AND receives the incident reports |
 | State — judiciary (admin) | the state court-administration office | the "jointly adopted rules" half |
 | Peer county A | a neighboring county | same duty, no stake |
 | Peer county B | a neighboring county | same duty, no stake |
@@ -60,7 +58,7 @@ negotiated. The request instead went to:
 
 **Why this is often *better* than hitting the primary:** peer counties have no reason to stonewall,
 so they answer faster and more completely — and their answers become the **benchmark you hold the
-primary to**. "Broome produced its § 508 policy in nine days; you have certified you have none."
+primary to**. "County A produced its policy in nine days; you have certified you have none."
 That comparison is worth more than the primary's own grudging production.
 
 **Corollary — target the custodians whose process is NOT already published.** The user's own
@@ -81,12 +79,12 @@ consolidation excuse, and made the requester look disorganized to the custodians
 both.
 
 ```bash
-gog gmail messages search "FOIL OR records OR request" -a <acct> --max 25
+<mail-cli> search "records OR request" -a <acct> --max 25
 ```
 
 Worse, the already-sent letter **contained the answer to a research question I had just told the
 user was unanswerable** (it cited the exact regulation I claimed "could not be located in any
-published source" — a claim that had already gone out in a filed FOIL and required a correction
+published source" — a claim that had already gone out in a filed request and required a correction
 letter).
 
 **RULE: the requester's own sent folder is a primary source. Search it before you file, before you
@@ -101,8 +99,8 @@ When a statute says duties are governed by *"rules jointly adopted by X and Y"* 
 publishes them, **they usually exist in the codified regulation compilation, not on the agency
 website.**
 
-- NY → search **NYCRR by subject**, not by agency. The § 508 rules turned out to be
-  **14 NYCRR Part 18**, titled for the *procedure*, not for either adopting body.
+- State → search the **state code of regulations by subject**, not by agency. The rules are often
+  titled for the *procedure*, not for either adopting body.
 - Federal → the CFR part, not the agency's guidance page.
 - **Cornell LII (`law.cornell.edu/regulations/new-york/<cite>`) serves NYCRR cleanly by plain
   curl** when nysenate.gov, justia, and nycourts.gov all Cloudflare-403 you. This is the single
@@ -110,7 +108,7 @@ website.**
 
 **Then look for the two defects agencies hide behind, and pre-empt them:**
 1. **Citation mismatch** — the regulation cites a statutory subdivision that has since been
-   renumbered (Part 18 cites § 508(3); the live statute is § 508(2)). The reg was never conformed.
+   renumbered. The reg was never conformed.
 2. **Ordering conflict** — the statute lists actors in one order, the regulation's actual procedure
    runs the inverse. The regulation is the instrument the statute points to *for procedure*, so it
    governs the sequence — say so before they say the opposite.
@@ -119,13 +117,9 @@ website.**
 
 ## 5. Read the WHOLE statutory section — count the routes
 
-The first analysis of § 508 told counsel the transfer was gated behind the jail physician. Reading
-the full section revealed **three independent routes**, and the physician route was the *slowest*:
-
-- one requiring only the **warden's** certification, with a mandatory "shall … forthwith" and a
-  receiving hospital that "**shall admit**" — no gatekeeper at all;
-- one requiring only the **sheriff's own written order**, turning on facility inadequacy;
-- and the physician route, which was the one everyone had stalled on.
+In one case the first analysis said the outcome was gated behind a single official. Reading
+the full section revealed **three independent routes**, and the one everyone had stalled on was the
+*slowest*; another had mandatory "shall" language and no gatekeeper at all.
 
 **Generalize: when you are told "the process requires X and X won't cooperate," read the entire
 section and enumerate every route to the same outcome.** Agencies and even counsel routinely
@@ -141,11 +135,9 @@ they must justify in writing.
 
 The strongest facts in a matter can be **actively harmful in the wrong forum.**
 
-Escalating in-custody psychiatric decompensation was superb evidence for a competency exam and a
-hospital-transfer demand. In the **bail** forum it was poison: NY CPL § 510.10(1) frames the
-securing-order question entirely around *risk of flight* — **there is no dangerousness standard** —
-while a neighboring subdivision lets a court commit a qualifying violent-felony defendant. Same
-facts, opposite effect, one forum over.
+Evidence that is superb in the forum deciding on services can be poison in a forum whose standard
+turns on a different question, where a neighboring provision lets the same facts be used against the
+person. Same facts, opposite effect, one forum over.
 
 **Before offering a fact, read the operative standard of the forum receiving it and confirm the
 fact is a factor there.** If it isn't, it is not neutral — it is ammunition for the other side.
@@ -154,15 +146,15 @@ fact is a factor there.** If it isn't, it is not neutral — it is ammunition fo
 
 ## 7. The near-zero-volume statistic is the story
 
-Pull the agency's own published counts for the statutory mechanism. In this campaign: **§ 508
-admissions ran 11 → 8 → 6 → 8 → 4 across 2019–2023 — four people statewide, 0.5% of the forensic
-census, down ~64% while the total census *rose*.**
+Pull the agency's own published counts for the statutory mechanism. In one campaign the statewide
+count had fallen to single digits per year, under 1% of the related census, while the total census
+*rose*.
 
 **A statute written in mandatory terms operating at near-zero volume is a finding in itself.**
 
-⚠️ **State the caveat every time or you will be discredited on it.** That figure is a point-in-time
-census of *forensic facilities only*, so short stabilization stays and admissions to civil hospitals
-are excluded. **It is a floor, not a total.** Say so before someone else does.
+⚠️ **State the caveat every time or you will be discredited on it.** Such a figure is often a
+point-in-time census of one facility type only, so short stays and admissions elsewhere are
+excluded. **It is a floor, not a total.** Say so before someone else does.
 
 ---
 
@@ -174,11 +166,11 @@ dropdown, field labels). If the parser demonstrably works and returns zero email
 real. If you skip the control, "no email found" means "my parser failed."
 
 Real results from this campaign:
-- **NYS Commission of Correction** — zero `mailto:` and zero email strings in the rendered DOM.
-  Fax/portal/mail only. **Do not invent a FOIL email.**
-- **Onondaga County** — no FOIL email and no FOIL mailing address anywhere; MachForm portal for
-  Sheriff/DA, GovQA for everything else.
-- **The county everyone said was portal-only** in fact had a live FOIL Officer email that the user
+- **One state commission** — zero `mailto:` and zero email strings in the rendered DOM.
+  Fax/portal/mail only. **Do not invent a records email.**
+- **One county** — no records email and no records mailing address anywhere; a form portal for some
+  offices, a records portal for everything else.
+- **The county everyone said was portal-only** in fact had a live records-officer email that the user
   had already used. **Verify the channel claim itself.**
 
 ---
@@ -186,8 +178,8 @@ Real results from this campaign:
 ## 9. 🛑 CAPTCHA = HARD STOP. Stage everything else and hand off.
 
 **An agent must never solve, bypass, or defeat a CAPTCHA.** Several government intake forms end in
-one (Onondaga's MachForm: `2 + 4 = ?`; NY AG's LEMIO form; NY AG's HCF complaint wizard; Drupal
-Antibot on the AG status-request form).
+one (a county form with an arithmetic question; state attorney-general complaint and status forms
+with anti-bot checks).
 
 **The correct pattern — stage-and-hand-off:**
 1. Fill every other field programmatically.
@@ -227,7 +219,7 @@ def txt(f):
     x = zipfile.ZipFile(f).read('word/document.xml').decode('utf8','ignore')
     return html.unescape(re.sub(r'<[^>]+>', '', re.sub(r'</w:p>', '\n', x)))
 body = txt('Filing.docx').lower()
-for label, needle in [("the key regulation", "18.3"), ("the named official", "director of community")]:
+for label, needle in [("the key regulation", "<regulation number>"), ("the named official", "<official title>")]:
     print(f"{label:<28} {'YES' if needle in body else 'no'}")
 PY
 ```
@@ -238,14 +230,14 @@ accusation built on the wrong version costs you the relationship and the credibi
 
 ---
 
-## 11. Statutory framing to include in every NY FOIL letter
+## 11. Statutory framing to include in every NY records-request letter
 
 - **POL § 89(3)(a)** — 5-business-day acknowledgment; 20-business-day determination; where granted
   but not produced, a written reason **and a date certain**; may **not** be denied as voluminous or
   burdensome; must **certify** non-possession or "cannot be found after diligent search."
 - **POL § 87(2)** — any exemption requires a **particularized and specific justification**, record
   by record, with segregable portions released. ⚠️ This sentence lives in **§ 87(2)**, *not*
-  § 89(3)(a) — the Committee on Open Government itself mis-cited this in writing. Never inherit
+  § 89(3)(a) — an oversight body itself mis-cited this in writing. Never inherit
   that cite.
 - **POL § 87(1)(c)(iv)** — "preparing a copy shall not include search time or administrative costs."
 - **21 NYCRR § 1401.2(b)(2)–(3)** — RAO must assist in reasonably describing records and must

@@ -7,8 +7,8 @@ description: >-
 # IT Project Report Assistant
 
 **Owner bot:** Dev Ops Bot
-**Source Custom GPT:** IT Project Report Assistant (`g-67ac57e3ab708191aba48fb8558d7e4f`)
-**Editor:** https://chatgpt.com/gpts/editor/g-67ac57e3ab708191aba48fb8558d7e4f
+**Source Custom GPT:** IT Project Report Assistant (`g-<gpt-id>`)
+**Editor:** https://chatgpt.com/gpts/editor/g-<gpt-id>
 
 ## When to use
 

@@ -7,8 +7,8 @@ description: >-
 # Command Builder Pro
 
 **Owner bot:** Dev Ops Bot
-**Source Custom GPT:** Command Builder Pro (`g-67861d9efd5c81919a13eeb50f0cdcb0`)
-**Editor:** https://chatgpt.com/gpts/editor/g-67861d9efd5c81919a13eeb50f0cdcb0
+**Source Custom GPT:** Command Builder Pro (`g-<gpt-id>`)
+**Editor:** https://chatgpt.com/gpts/editor/g-<gpt-id>
 
 ## When to use
 

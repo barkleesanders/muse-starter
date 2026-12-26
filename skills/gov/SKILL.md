@@ -1,7 +1,7 @@
 ---
 name: gov
 user-invocable: true
-description: "Use for stalled bureaucratic problems that need authority mapping, regulatory citations, exact forms, and escalation paths across local, state, or federal agencies. Do not use for simple SF311, public records, VA claim, Medicaid audit, emergency, or pure legal-advice requests."
+description: "Use for stalled bureaucratic problems that need authority mapping, regulatory citations, exact forms, and escalation paths across local, state, or federal agencies. Do not use for simple SF311, public records, benefits claim, Medicaid audit, emergency, or pure legal-advice requests."
 ---
 
 # Government Accountability
@@ -21,7 +21,7 @@ description: "Use for stalled bureaucratic problems that need authority mapping,
 - Cross-agency synergy is the only way to force movement
 
 ❌ **Don't use this skill when:**
-- A more specific skill already exists for the domain (SF 311, VA claims, public records, Medicaid audits, PRR progress tracking)
+- A more specific skill already exists for the domain (SF 311, benefits claims, public records, Medicaid audits, PRR progress tracking)
 - The user just wants information, not action
 - The action would be illegal, retaliatory, or violate someone's rights
 
@@ -33,7 +33,7 @@ Every engagement follows these six phases. Skipping a phase is how bureaucracies
 Pull the master directory of public records, historical archives, and legal codes that bear on the problem. Treat yourself as having full reading clearance over public-domain material.
 
 **Always survey:**
-- Federal codes (USC) — especially 5 USC §3161 (temporary organizations), 44 USC Chapter 35 (Paperwork Reduction Act), 5 USC §552 (FOIA)
+- Federal codes (USC) — especially 5 USC §3161 (temporary organizations), 44 USC Chapter 35 (Paperwork Reduction Act), 5 USC §552 (federal records access)
 - State codes (CA: Government Code, Public Resources Code, Welfare & Institutions Code)
 - Local codes (municipal/county ordinances)
 - Administrative procedure acts (federal APA 5 USC §551 et seq.; state APAs)
@@ -193,7 +193,7 @@ For repeatable workflows, see if a beads molecule fits (`bd formula list`) — `
 Load `references/records-request-as-roadmap.md` BEFORE drafting when ANY of these is true:
 
 - The user wants an agency to reveal **how a process works** — for themselves *and* for anyone else
-  in the same situation ("so they tell us everything we need to do to get a successful transfer")
+  in the same situation ("so we learn everything needed to get a successful outcome")
 - A statutory right exists on paper but is administered invisibly (no published criteria, no forms,
   no timelines, near-zero usage volume)
 - The primary custodian is **politically constrained** — counsel is negotiating with them, or filing
@@ -201,11 +201,11 @@ Load `references/records-request-as-roadmap.md` BEFORE drafting when ANY of thes
 - You are about to file to an agency whose process is **not published online**
 - A statute references rules "jointly adopted by X and Y" that neither X nor Y publishes
 
-**The eight moves it encodes** (born 2026-08-26, NY Correction Law § 508 campaign):
+**The eight moves it encodes** (born 2026-08-26, a state statutory-transfer campaign):
 
 1. **Ask for the PROCESS, not the file.** Policies, blank exemplar forms, acceptance criteria,
    guidance, aggregate statistics — **no PHI, no named individual.** This takes the privacy
-   exemption (POL § 87(2)(b) / FOIA (b)(6)) **off the board entirely** and needs no HIPAA release.
+   exemption (POL § 87(2)(b) / 5 USC §552(b)(6)) **off the board entirely** and needs no HIPAA release.
 2. **Frame every item produce-or-certify** (POL § 89(3)(a) + 21 NYCRR § 1401.2(b)(7)). Records
    exist → the roadmap. Records don't → the **certification proves no written standard governs who
    receives this statutory benefit**, which is the oversight referral. **Design so you cannot lose.**
@@ -216,9 +216,9 @@ Load `references/records-request-as-roadmap.md` BEFORE drafting when ANY of thes
 4. **⛔ SEARCH THE REQUESTER'S OWN SENT MAIL BEFORE FILING.** Fired for real: two letters were about
    to go out when a Gmail search showed the user had **already filed the same ground three days
    earlier, more broadly** — and that already-sent letter contained the answer to a research
-   question I had just told him was unanswerable. **The requester's sent folder is a primary source.**
+   question I had just told them was unanswerable. **The requester's sent folder is a primary source.**
 5. **Read the WHOLE statutory section and count the routes.** "The process requires X and X won't
-   cooperate" is usually one of several routes. § 508 had **three**; the one everyone had stalled on
+   cooperate" is usually one of several routes. One statute had **three**; the one everyone had stalled on
    was the slowest. Then ask **"on what basis have you concluded [the mandatory provision] is not
    satisfied?"** — never "will you help?"
 6. **Match the evidence to the forum's actual standard.** The same facts that win in one forum can
@@ -228,7 +228,7 @@ Load `references/records-request-as-roadmap.md` BEFORE drafting when ANY of thes
    values back out of the DOM** (never trust the fill script's return), leave the CAPTCHA and submit
    untouched, hand the user one line of work. Never solve or bypass one.
 8. **Prove a channel's ABSENCE with a positive control.** Before asserting "this agency publishes no
-   FOIL email," confirm your parser finds what IS there. No control ⇒ "not found" means "parser
+   records-request email," confirm your parser finds what IS there. No control ⇒ "not found" means "parser
    failed."
 
 Also in the reference: finding rules the agency doesn't publish (**Cornell LII serves NYCRR by plain
@@ -254,9 +254,9 @@ The reference documents two field-tested patterns:
 
 2. **Two-sides-of-the-conversation parallel filing** — when records exist on both ends of a communication (e.g., City Attorney drafted legislation for a Supervisor), file TWO separate requests: a § 67.21(c) EFNQ request to the attorney custodian (extracts a privilege-respecting description) AND a § 67.21(b) records request to the client custodian (extracts the client-side records directly, since Cal. Evidence Code § 953 puts privilege control in client hands).
 
-Working templates from 2026-05-26 reference incident (SOTF File 26073):
-- `~/Downloads/efnq-request-city-attorney-2026-05-26.txt` — § 67.21(c) EFNQ to CA
-- `~/Downloads/cpra-request-mandelman-office-2026-05-26.txt` — § 67.21(b) to client (Supervisor's office)
+The two filings from the reference incident (a SOTF committee hearing):
+- an EFNQ request under § 67.21(c) to the City Attorney
+- a § 67.21(b) request to the client office (Supervisor's office)
 
 Routing channels: City Attorney → email (no NextRequest portal). All other SF depts including all Supervisor offices → NextRequest portal at https://sanfrancisco.nextrequest.com via the Clerk of the Board.
 
@@ -324,7 +324,7 @@ Each filing includes the exact submission URL.
 When a primary record sits behind a CAPTCHA, paywall, OAuth login, or dead host, see [`references/scrapers-by-wall.md`](references/scrapers-by-wall.md). It catalogs working tools (and field-tested verdicts) for: OpenCorporates HAProxy, Bizapedia ABShield, DC DLCP Access DC OAuth, Liberia LBR + LEITI, plus cross-cutting infrastructure (Camoufox, Companies House API, OpenOwnership Register, Wayback CDX, Crawlbase).
 
 Default field-tested combo for one-off entity lookups:
-1. The REAL Chrome profile (fcdp) + user solves the first-page CAPTCHA → drive subsequent queries via CDP WebSocket
+1. The REAL Chrome profile (your browser-automation CLI) + user solves the first-page CAPTCHA → drive subsequent queries via CDP WebSocket
 2. Free state portals (DE ICIS, UK Companies House, Jersey FSC public search) where no auth is required
 3. Aggregators (OpenCorporates, OpenOwnership) when broad coverage matters
 4. `gov_websites_collector` (Camoufox-based) for DC + state SoS sites that gate behind OAuth
@@ -334,8 +334,8 @@ Default field-tested combo for one-off entity lookups:
 - `sf311` — when the issue is a specific SF municipal complaint
 - a public-records request workflow — when records access is the lever
 - a Medicaid audit workflow — when a Medicaid provider is the target
-- a VA disability claim/appeal workflow — when VA disability is the target
-- a VA community-care access workflow — when VA care access is the target
+- a benefits claim/appeal workflow — when a benefits claim is the target
+- a care-access workflow — when access to care is the target
 - `postgrid` — when physical mail (certified, return receipt) is required to lock in the timeline
 - `deepsearch` + `references/company-dd-prompt.md` (in the deepsearch skill) — when the target is a private company/VC whose legitimacy, filings, or claims need investigating before/instead of an accountability filing; it maps SOS/SEC/FINRA/IAPD/Ad-Library checks and ends with this skill's authority-map for reporting paths
 

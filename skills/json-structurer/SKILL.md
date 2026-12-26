@@ -8,8 +8,8 @@ description: >-
 # JSON Structurer
 
 **Owner bot:** Dev Ops Bot
-**Source Custom GPT:** JSON Structurer (`g-67e84fb73eac81918fa391c99dcf3dd6`)
-**Editor:** https://chatgpt.com/gpts/editor/g-67e84fb73eac81918fa391c99dcf3dd6
+**Source Custom GPT:** JSON Structurer (`g-<gpt-id>`)
+**Editor:** https://chatgpt.com/gpts/editor/g-<gpt-id>
 
 ## When to use
 

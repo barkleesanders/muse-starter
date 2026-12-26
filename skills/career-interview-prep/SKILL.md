@@ -3,7 +3,7 @@
 # Interview Prep (native)
 
 ## Provenance
-Adapted from the corresponding Mini skill read through the owner's established SSH connection on 2026-09-11. Converted to Muse-native drafting with explicit evidence, privacy and action boundaries. The legacy option to simulate company research was removed; only real company sources are used.
+Adapted from a corresponding local skill on 2026-09-11. Converted to Muse-native drafting with explicit evidence, privacy and action boundaries. The legacy option to simulate company research was removed; only real company sources are used.
 
 ## Inputs
 Company name/site, job description, and resume. Identify missing material
@@ -30,7 +30,7 @@ explicitly without inventing it.
 Draft only. No applications, no outbound messages, no mail.
 
 ## Shared rules
-- Use Muse-native tools for local drafts; the Mini is not required to
+- Use Muse-native tools for local drafts; the local workstation is not required to
   think or write. Remote data or execution stays blocked pending approval.
 - Do not claim a connector or legacy GPT capability is present without proof.
 - Store sensitive working content only in appropriate private persistent work

@@ -8,8 +8,8 @@ description: >-
 # Prompt Architect
 
 **Owner bot:** Chief Of Staff
-**Source Custom GPT:** Prompt Architect (`g-6806cc96dd4c8191aeecfb7d93d06232`)
-**Editor:** https://chatgpt.com/gpts/editor/g-6806cc96dd4c8191aeecfb7d93d06232
+**Source Custom GPT:** Prompt Architect (`g-<gpt-id>`)
+**Editor:** https://chatgpt.com/gpts/editor/g-<gpt-id>
 
 ## When to use
 

@@ -8,8 +8,8 @@ description: >-
 # Interview Prep
 
 **Owner bot:** Career Bot
-**Source Custom GPT:** Interview Prep (`g-6811313302a48191bde02f5e15350878`)
-**Editor:** https://chatgpt.com/gpts/editor/g-6811313302a48191bde02f5e15350878
+**Source Custom GPT:** Interview Prep (`g-<gpt-id>`)
+**Editor:** https://chatgpt.com/gpts/editor/g-<gpt-id>
 
 ## When to use
 

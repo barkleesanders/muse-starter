@@ -1,8 +1,6 @@
 {
   "schema_version": 1,
   "files": [
-    ".github/workflows/faq-example.yml",
-    ".github/workflows/installer-check.yml",
     ".gitignore",
     "BEADS.md",
     "CONTRIBUTING.md",
@@ -72,6 +70,7 @@
     "commands/token-usage.md",
     "commands/triage.md",
     "commands/xcode-test.md",
+    "docs/lane-architecture.md",
     "install.sh",
     "scripts/check-installer.sh",
     "scripts/generate-manifest.py",
@@ -360,8 +359,12 @@
     "skills/decompile/references/ghidra-deep-dive.md",
     "skills/decompile/references/har-capture.md",
     "skills/decompile/references/lldb-dynamic.md",
+    "skills/decompile/scripts/CountFuncs.java",
+    "skills/decompile/scripts/DecompileAllJava.java",
     "skills/decompile/scripts/decompile_all.py",
     "skills/decompile/scripts/dump_strings_imports.py",
+    "skills/decompile/scripts/ghidra_decompiler_probe.sh",
+    "skills/decompile/scripts/ghidra_decompiler_repair.sh",
     "skills/decompile/scripts/ghidra_triage.sh",
     "skills/decompile/skill.yaml",
     "skills/deepsearch/SKILL.md",
@@ -432,6 +435,7 @@
     "skills/free-tool-strategy/references/tool-types.md",
     "skills/free-tool-strategy/skill.yaml",
     "skills/gemini-imagegen/SKILL.md",
+    "skills/gemini-imagegen/osv-scanner.toml",
     "skills/gemini-imagegen/requirements.txt",
     "skills/gemini-imagegen/scripts/compose_images.py",
     "skills/gemini-imagegen/scripts/edit_image.py",
@@ -985,5 +989,5 @@
     "templates/TOOLS.md",
     "templates/USER.md"
   ],
-  "file_count": 983
+  "file_count": 987
 }

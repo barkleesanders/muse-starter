@@ -7,9 +7,9 @@ this setup.*
 
 - (host alias → address, user, key notes)
 
-## Tailscale / network
+## Private network
 
-- (proxy quirks, tailnet IPs)
+- (proxy quirks, private-network IPs)
 
 ## Cameras / devices
 

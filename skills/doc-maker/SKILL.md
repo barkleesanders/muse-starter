@@ -8,8 +8,8 @@ description: >-
 # Doc Maker
 
 **Owner bot:** Dev Ops Bot
-**Source Custom GPT:** Doc Maker (`g-69096b3b8640819188480dca0ff7e4d1`)
-**Editor:** https://chatgpt.com/gpts/editor/g-69096b3b8640819188480dca0ff7e4d1
+**Source Custom GPT:** Doc Maker (`g-<gpt-id>`)
+**Editor:** https://chatgpt.com/gpts/editor/g-<gpt-id>
 
 ## When to use
 

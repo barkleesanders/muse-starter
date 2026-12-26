@@ -9,8 +9,8 @@
 set -euo pipefail
 source ~/.config/mercury/token
 API="https://api.mercury.com/api/v1"
-CHECKING_ID="ebe4cf98-2768-11ef-88cc-fb0b11291459"
-SAVINGS_ID="ebeafcf6-2768-11ef-88cc-d7398e60f325"
+CHECKING_ID="${MERCURY_CHECKING_ID:-<checking-account-id>}"
+SAVINGS_ID="${MERCURY_SAVINGS_ID:-<savings-account-id>}"
 mode="${1:-summary}"
 case "$mode" in
   accounts)
@@ -29,7 +29,7 @@ case "$mode" in
   summary)
     curl -sf --max-time 20 -H "Authorization: Bearer $MERCURY_TOKEN" \
       "$API/account/$CHECKING_ID/transactions?limit=200&offset=0" | \
-      python3 "~/workspace/skills/code/tools/mercury-summary.py"
+      python3 "$HOME/workspace/skills/code/tools/mercury-summary.py"
     ;;
   *) echo "usage: mercury-pull.sh {accounts|txns|savings|summary}"; exit 1 ;;
 esac

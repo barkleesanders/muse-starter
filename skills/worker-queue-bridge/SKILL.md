@@ -60,7 +60,7 @@ drop shell text into `req/<id>.cmd`; read `res/<id>.out` when it appears.
 ## Building a new bridge from this pattern
 
 1. **Namespace.** New KV key prefix per bridge (`cmdq2:…`), or a new Worker.
-2. **Queue.** Copy the route handlers; add unit tests covering the Telegram /
+2. **Queue.** Copy the route handlers; add unit tests covering the
    existing routes as a regression gate; deploy with `npx wrangler deploy`
    (never `npm run deploy` if the repo guards it). **Freshness (2026-10-14):**
    in any of the user's repos this deploy goes through `/ship`, whose Phase -1.9
@@ -109,7 +109,7 @@ drop shell text into `req/<id>.cmd`; read `res/<id>.out` when it appears.
   in `src/index.js`, with a full test suite for the queue logic.
 - Client adapter: a small script on the submitting side
   (+ a heartbeat check); a 60s cron keeps it running.
-- Remote executor: a small script on the target machine,
+- Remote executor: a small script on the target machine.
   A launchd/systemd unit keeps the executor running.
 
 ## Available connectors

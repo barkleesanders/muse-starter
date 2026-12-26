@@ -8,8 +8,8 @@ description: >-
 # Debugging Genius
 
 **Owner bot:** Dev Ops Bot
-**Source Custom GPT:** Debugging Genius (`g-67685e71c4c48191981613f8afdab94d`)
-**Editor:** https://chatgpt.com/gpts/editor/g-67685e71c4c48191981613f8afdab94d
+**Source Custom GPT:** Debugging Genius (`g-<gpt-id>`)
+**Editor:** https://chatgpt.com/gpts/editor/g-<gpt-id>
 
 ## When to use
 
@@ -25,7 +25,7 @@ Use when stuck debugging a systems/software issue and need a rigorous debug loop
 
 ## Stack notes
 
-Prefer full Mini /debug then /code; this skill supplements, does not replace them.
+Prefer the full /debug then /code skills; this skill supplements, does not replace them.
 
 ## Description (from GPT)
 

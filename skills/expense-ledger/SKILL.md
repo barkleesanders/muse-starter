@@ -24,7 +24,7 @@ SQLite store + Schedule-C export. Everything stays local under `~/.expense-ledge
    - **PDF**: `Read` it directly if it's a clean digital PDF. For scanned/complex/multi-page PDFs,
      first convert with MinerU → markdown, then read that:
      `~/tools/mineru-md <file.pdf> /tmp/ledger-ocr && cat /tmp/ledger-ocr/*/auto/*.md`
-     (MinerU is installed on this machine and the mini — see memory `reference_mineru_pdf_extraction`.)
+     (Requires MinerU installed on this machine.)
 
 2. **Extract these fields** (TaxHacker's schema, adapted). This is the accountant prompt — follow it:
    > You are an accountant. From the receipt/invoice, extract:

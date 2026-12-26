@@ -8,8 +8,8 @@ description: >-
 # Professional Text Editor
 
 **Owner bot:** Chief Of Staff
-**Source Custom GPT:** Professional Text Editor (`g-67e22a2475008191a0ed3b202069bfc5`)
-**Editor:** https://chatgpt.com/gpts/editor/g-67e22a2475008191a0ed3b202069bfc5
+**Source Custom GPT:** Professional Text Editor (`g-<gpt-id>`)
+**Editor:** https://chatgpt.com/gpts/editor/g-<gpt-id>
 
 ## When to use
 

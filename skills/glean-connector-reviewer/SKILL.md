@@ -7,8 +7,8 @@ description: >-
 # Glean Connector Reviewer
 
 **Owner bot:** Dev Ops Bot
-**Source Custom GPT:** Glean Connector Reviewer (`g-68474d6c58e08191bfcee12325d1d434`)
-**Editor:** https://chatgpt.com/gpts/editor/g-68474d6c58e08191bfcee12325d1d434
+**Source Custom GPT:** Glean Connector Reviewer (`g-<gpt-id>`)
+**Editor:** https://chatgpt.com/gpts/editor/g-<gpt-id>
 
 ## When to use
 

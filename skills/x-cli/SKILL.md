@@ -20,9 +20,7 @@ ssh <host> '~/.local/bin/x <command>'
 
 | Handle | User ID | Token scopes (2026-10-11) |
 |---|---|---|
-
-
-
+| `<handle>` | `<user-id>` | `<scopes>` |
 
 Account arg accepts handle (case-insensitive, `@` optional) or numeric user ID.
 
@@ -77,8 +75,8 @@ the user's per-action approval on the exact text.** No exceptions. Reads
 - API replies are hard-blocked unless the original tweet @mentioned or quoted
   the account first (X policy since Feb 2026). Offer a standalone @mention
   post instead when a reply is blocked.
-- Only `@TISFPOWEROUTAGE` can currently write. Re-minting the other two
-  tokens needs the user's browser OAuth authorization.
+- Only accounts holding a write-scoped token can write. Re-minting a
+  token needs the user's browser OAuth authorization.
 
 ## Fallback
 

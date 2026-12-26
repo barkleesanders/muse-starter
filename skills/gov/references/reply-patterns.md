@@ -12,7 +12,7 @@ check in `shared/ground-truth-standard.md`.
 - Custodian A says they lack the file because filer B never submitted it
 - 311 / queue / operational notes are the only written standard
 - About to send a follow-up on a thread another agent may already have answered
-- Tempted to put a case/ticket/FOIA number in a letter that you do not have
+- Tempted to put a case/ticket/records-request number in a letter that you do not have
 
 ## 1. Zero-records close is a factual close, not a withholding
 
@@ -31,7 +31,7 @@ Do:
 - File the same items on the other side of the conversation (DEM/HSOC, DPH
   Street Team, HSH, SFPD, Supervisor). A Mayor close is not citywide
   non-existence.
-- SOTF only after `~/tools/nr-state --gate` AND they blow the EFNQ 7-day or
+- SOTF only after your request-tracker check passes AND they blow the EFNQ 7-day or
   repeat the bare close.
 
 Do not:
@@ -41,15 +41,15 @@ Do not:
 - Accept a three-line close as a search.
 
 Operational notes (HSOC Queue, 311 closure text) that apply a standard
-("4 ft," "ADA compliant," "able to remain") ARE the records. Ask for the
-Mayor-side or department-side written direction behind those notes, or a
+(a threshold or a pass/fail phrase) ARE the records. Ask for the
+office-side or department-side written direction behind those notes, or a
 written "no current policy" plus who holds it now. A dead injunction is not
 current law; continued use after the order ended is a policy choice.
 
 ## 2. Wrong-cite challenge
 
 If they attach a fee, deadline, or procedure to another agency's regulation
-(example: VA FOIA citing NASA 14 CFR), do not pay and do not argue the
+(example: one agency's records office citing another agency's CFR title), do not pay and do not argue the
 wrong title. Quote the cite they used, quote the cite that actually binds
 them (verify both live), and demand they withdraw the misplaced rule.
 
@@ -70,15 +70,14 @@ check).
 
 ## 5. Sent-folder check before any follow-up
 
-Before sending, search Gmail Sent on that exact thread. Chief of Staff and
-other agents send accountability drafts. Do not stack a second letter on the same
+Before sending, search Gmail Sent on that exact thread. Other agents may send accountability drafts. Do not stack a second letter on the same
 thread unless the user explicitly wants the second one.
 
 ## 6. Never invent identifiers
 
-Do not put a 311 / FOIA / FOIL / NextRequest / court number in a letter
+Do not put a 311 / records-request / NextRequest / court number in a letter
 unless you have the real one from a primary system. A third-party portal
-ref (ImproveBayArea verint/ref) is not the city's public 10-digit case ID.
+ref (a third-party verint/ref) is not the city's public 10-digit case ID.
 Send without the number, or wait. Never fabricate.
 
 ## 7. Standing records-letter boilerplate
@@ -87,7 +86,7 @@ Every records request or reply that still asks for production includes:
 
 - rolling production
 - digital files only of existing files or data (not new reports)
-- Google Drive upload as an ADA Title II modification
+- shared-drive upload for delivery
 - free or fee-waived
 - ID only after a written ask
 
