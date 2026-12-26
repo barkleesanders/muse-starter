@@ -1495,7 +1495,7 @@
       "flags": {
         "can_deploy": true,
         "can_send": true,
-        "can_spend": false,
+        "can_spend": true,
         "controls_machine": true,
         "creates_state": true,
         "needs_key": true,
@@ -1504,6 +1504,7 @@
       "gate_reasons": [
         "creates_state",
         "scheduled",
+        "can_spend",
         "can_deploy",
         "controls_machine"
       ],
@@ -1641,11 +1642,12 @@
         "can_send": false,
         "can_spend": true,
         "controls_machine": false,
-        "creates_state": false,
+        "creates_state": true,
         "needs_key": true,
         "scheduled": false
       },
       "gate_reasons": [
+        "creates_state",
         "can_spend"
       ],
       "macos_signals": [],
@@ -2101,7 +2103,7 @@
         "GEMINI_API_KEY"
       ],
       "files": {
-        "file_count": 8,
+        "file_count": 9,
         "ships_executable_files": true,
         "skill_md": true,
         "skill_yaml": true
@@ -2120,6 +2122,7 @@
       "shared_layer_refs": 0,
       "tools_note": "Referenced only \u2014 install.sh installs files, never external tools.",
       "tools_referenced": [
+        "git",
         "python3"
       ]
     },
@@ -2163,14 +2166,15 @@
       "flags": {
         "can_deploy": false,
         "can_send": false,
-        "can_spend": false,
+        "can_spend": true,
         "controls_machine": false,
         "creates_state": true,
         "needs_key": false,
         "scheduled": false
       },
       "gate_reasons": [
-        "creates_state"
+        "creates_state",
+        "can_spend"
       ],
       "macos_signals": [],
       "shared_layer_refs": 0,
