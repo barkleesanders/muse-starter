@@ -45,7 +45,7 @@ existing system, not for fresh setups following it as their system.
 ## 3. Install the core tools
 
 The skills shell out to a small core tool belt. Counts are how many of
-the 139 skills reference each tool (from MANIFEST.json):
+the 141 skills reference each tool (from MANIFEST.json):
 
 | Tool | Used by | macOS (brew) | Linux (apt / other) |
 |---|---|---|---|
