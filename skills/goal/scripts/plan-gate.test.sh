@@ -4,6 +4,9 @@
 set -u
 SK="${PLAN_GATE_SKILLS:-$(cd "$(dirname "$0")/../.." && pwd)}"
 G="$SK/goal/scripts/goal.sh"; PG="$SK/start-project/scripts/plan_gate.py"
+ws="${MUSE_WORKSPACE:-$HOME/workspace}"
+for d in custom-skills skills; do [ -f "$PG" ] || PG="$ws/$d/start-project/scripts/plan_gate.py"; done
+export MUSE_WORKSPACE="$ws"
 T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
 export HOME="$T/home"; mkdir -p "$HOME" "$T/p"; cd "$T/p" || exit 2
 export CLAUDE_GOAL_NO_BD=1

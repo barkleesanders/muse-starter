@@ -466,6 +466,11 @@ cmd_set() {
   # subdirectories can legitimately have their own.
   # New-project plan gate (start-project skill): no plan, no new project.
   local plan_gate; plan_gate="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/start-project/scripts/plan_gate.py"
+  # Muse installs opt-in goal and start-project in different folders; look in both.
+  local d ws="${MUSE_WORKSPACE:-$HOME/workspace}"
+  for d in custom-skills skills; do
+    [ -f "$plan_gate" ] || plan_gate="$ws/$d/start-project/scripts/plan_gate.py"
+  done
   if [ -f "$plan_gate" ]; then
     local plan_rc=0
     python3 -I -B "$plan_gate" objective "$*" --root "$(resolved_cwd)" >&2 || plan_rc=$?

@@ -17,7 +17,7 @@ model: inherit
 
 ## Plan check: no plan, no rebuild
 
-A fix that turns into a new project (a rewrite, a new app or service) stops here and goes to the `start-project` skill. In a project that has `PLAN.md`, read its gates and blind spots before the first hypothesis, and after the fix add the failure as a `Gate:` (with the sabotage that reproduces it) or a blind-spot row, then re-run `python3 -I -B ~/workspace/custom-skills/start-project/scripts/plan_gate.py check PLAN.md`.
+A fix that turns into a new project (a rewrite, a new app or service) stops here and goes to the `start-project` skill. In a project that has `PLAN.md`, read its gates and blind spots before the first hypothesis, and after the fix add the failure as a `Gate:` (with the sabotage that reproduces it) or a blind-spot row, then re-run `python3 -I -B ~/workspace/custom-skills/start-project/scripts/plan_gate.py check PLAN.md`. In `--mode files-only` the skill is under `~/workspace/skills/` instead.
 
 ## Client lifecycle enforcement (mandatory)
 

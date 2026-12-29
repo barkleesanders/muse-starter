@@ -20,7 +20,7 @@ model: inherit
 
 ## New project: ship against its plan
 
-The first production deploy of a new project needs a `PLAN.md` that passes `python3 -I -B ~/workspace/custom-skills/start-project/scripts/plan_gate.py check PLAN.md`; with none, stop and run the `start-project` skill. Run every `Gate:` command in it, re-read the MUST craft standards, and report each success measure as baseline then now.
+The first production deploy of a new project needs a `PLAN.md` that passes `python3 -I -B ~/workspace/custom-skills/start-project/scripts/plan_gate.py check PLAN.md`; with none, stop and run the `start-project` skill. Run every `Gate:` command in it, re-read the MUST craft standards, and report each success measure as baseline then now. In `--mode files-only` the skill is under `~/workspace/skills/` instead.
 
 ## Whole-site visual consistency and content duplication (mandatory)
 

@@ -70,6 +70,8 @@ Gate: <name> | <command> | sabotage: <planted failure it must refuse>
 
 ## Check and hand-off
 
+Paths below assume the default install (in `--mode files-only` the skill is under `~/workspace/skills/` instead).
+
 ```bash
 python3 -I -B ~/workspace/custom-skills/start-project/scripts/plan_gate.py check PLAN.md   # 0 pass, 1 refuse, 2 unreadable
 python3 -I -B ~/workspace/custom-skills/start-project/scripts/plan_gate.py --self-test
