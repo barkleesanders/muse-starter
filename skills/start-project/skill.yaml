@@ -1,0 +1,5 @@
+name: "start_project"
+title: "Start Project"
+description: "Plan a new project before building it: research craft standards, set success measures with a baseline, spike the riskiest assumptions, list blind spots and define gates that fail on bad input, all in a PLAN.md that a checker validates. Use for greenfield work such as 'start a new project' or 'build a new app'; skip for changes to an existing project."
+category: "Work and knowledge"
+include_in_prompt: false

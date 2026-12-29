@@ -4,6 +4,10 @@ A portable, privacy-screened starter pack for Muse: reusable engineering
 skills, specialist agents, and command templates — plus starter identity
 files so a new Muse is set up the way this one is designed.
 
+## New projects
+
+[`start-project`](skills/start-project/SKILL.md) plans a new project before it is built: researched craft standards, success measures with a baseline, spiked assumptions, blind spots and gates, in a `PLAN.md` that [`plan_gate.py`](skills/start-project/scripts/plan_gate.py) checks.
+
 ## Install
 
 ```bash
@@ -74,7 +78,7 @@ installer contract with `bash scripts/check-installer.sh` and
 
 ## What's inside
 
-- **141 skills** — engineering workflows (`carmack`, `debug`, `ship`), research,
+- **142 skills** — engineering workflows (`carmack`, `debug`, `ship`), research,
   government accountability (`gov`), marketing, SEO, mobile, and more. Each skill is a `SKILL.md`
   plus a generated `skill.yaml` descriptor, which is what Muse's skill
   search reads, plus supporting `references/`, `scripts/`, `tools/`, and

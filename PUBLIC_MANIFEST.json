@@ -449,6 +449,7 @@
     "skills/goal/references/make-mode.md",
     "skills/goal/scripts/goal-state-path.sh",
     "skills/goal/scripts/goal.sh",
+    "skills/goal/scripts/plan-gate.test.sh",
     "skills/goal/skill.yaml",
     "skills/gov/SKILL.md",
     "skills/gov/references/efnq-and-two-sides-pattern.md",
@@ -926,6 +927,9 @@
     "skills/social-content/references/reverse-engineering.md",
     "skills/social-content/references/short-form-video.md",
     "skills/social-content/skill.yaml",
+    "skills/start-project/SKILL.md",
+    "skills/start-project/scripts/plan_gate.py",
+    "skills/start-project/skill.yaml",
     "skills/taskmaster/SKILL.md",
     "skills/taskmaster/hooks/check-completion.sh",
     "skills/taskmaster/skill.yaml",
@@ -989,5 +993,5 @@
     "templates/TOOLS.md",
     "templates/USER.md"
   ],
-  "file_count": 987
+  "file_count": 991
 }

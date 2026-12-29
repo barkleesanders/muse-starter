@@ -89,7 +89,7 @@
     "ship",
     "skill-creator-official"
   ],
-  "skill_count": 141,
+  "skill_count": 142,
   "skills": {
     "ab-test-setup": {
       "activation": "opt-in",
@@ -2152,11 +2152,11 @@
     },
     "goal": {
       "activation": "opt-in",
-      "claude_code_refs": 15,
+      "claude_code_refs": 16,
       "description": ">- Set, pause, resume, complete, or clear a persistent per-directory objective (port of Codex `/goal`). Use when the user types `/goal \u2026` or asks to set/check/pause/clear \\\"the goal\\\", \\\"my goal\\\", \\\"the objective\\\", or to wrap up a focused session of work. While a goal is active, a UserPromptSubmit hook injects an anti-completion-bias steering prompt before every turn, and a beads issue mirrors the goal so it shows up in `bd list`. Also absorbs the former /makegoal skill as `/goal make <task>` \u2014 fill a build brief, set the goal, decompose into deliverables, optionally fan out parallel agents, synthesize. Triggers: \\\"/goal\\\", \\\"/makegoal\\\", \\\"set a goal\\\", \\\"what's my goal\\\", \\\"pause the goal\\\", \\\"resume the goal\\\", \\\"clear the goal\\\", \\\"mark the goal complete\\\", \\\"is the goal done\\\", \\\"make a goal\\\", \\\"parallel goals\\\", \\\"parallel agents for this task\\\", \\\"build brief\\\".",
       "env_or_keys": [],
       "files": {
-        "file_count": 5,
+        "file_count": 6,
         "ships_executable_files": true,
         "skill_md": true,
         "skill_yaml": true
@@ -4137,6 +4137,35 @@
       "shared_layer_refs": 0,
       "tools_note": "Referenced only \u2014 install.sh installs files, never external tools.",
       "tools_referenced": []
+    },
+    "start-project": {
+      "activation": "safe",
+      "claude_code_refs": 0,
+      "description": "Plan a new project before building it: research craft standards, set success measures with a baseline, spike the riskiest assumptions, list blind spots and define gates that fail on bad input, all in a PLAN.md that a checker validates. Use for greenfield work such as 'start a new project' or 'build a new app'; skip for changes to an existing project.",
+      "env_or_keys": [],
+      "files": {
+        "file_count": 3,
+        "ships_executable_files": true,
+        "skill_md": true,
+        "skill_yaml": true
+      },
+      "flags": {
+        "can_deploy": false,
+        "can_send": false,
+        "can_spend": false,
+        "controls_machine": false,
+        "creates_state": false,
+        "needs_key": false,
+        "scheduled": false
+      },
+      "gate_reasons": [],
+      "macos_signals": [],
+      "shared_layer_refs": 0,
+      "tools_note": "Referenced only \u2014 install.sh installs files, never external tools.",
+      "tools_referenced": [
+        "npm",
+        "python3"
+      ]
     },
     "taskmaster": {
       "activation": "opt-in",
