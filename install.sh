@@ -13,7 +13,8 @@
 #        files-only    Copy everything to ~/workspace/skills/ as a
 #                      library. NOTHING is discoverable by Muse skill
 #                      search in this mode (Muse only searches
-#                      ~/workspace/custom-skills/).
+#                      ~/workspace/custom-skills/), except the skills
+#                      named with --activate.
 #        discoverable  (default) Skills MANIFEST.json marks "safe" or
 #                      "review" go to ~/workspace/custom-skills/ where
 #                      Muse skill search finds them. Skills flagged
@@ -25,7 +26,10 @@
 #                      before anything is copied.
 #      --strict additionally holds back "review" skills (they need an
 #      API key or can send) in discoverable mode.
-#      --activate a,b  Activate named opt-in skills in any mode.
+#      --activate a,b  Activate named opt-in skills in any mode. Each
+#                      name must be a skill in skills/; an unknown name
+#                      stops the installer (exit 2) before anything is
+#                      copied.
 #   3. DISCOVERY TEST — after copying, every discoverable skill is
 #      checked for the two files Muse discovery requires (SKILL.md +
 #      skill.yaml) in ~/workspace/custom-skills/. The result is printed
@@ -59,7 +63,7 @@ while [ $# -gt 0 ]; do
     --strict) STRICT=1; shift ;;
     --dry-run) DRY_RUN=1; shift ;;
     --preflight) PREFLIGHT_ONLY=1; shift ;;
-    -h|--help) sed -n '2,45p' "${BASH_SOURCE[0]}"; exit 0 ;;
+    -h|--help) sed -n '2,46p' "${BASH_SOURCE[0]}"; exit 0 ;;
     *) echo "unknown argument: $1" >&2; exit 2 ;;
   esac
 done
@@ -92,6 +96,20 @@ fi
 in_list() { case " $2 " in *" $1 "*) return 0 ;; *) return 1 ;; esac; }
 ACTIVATE_SPACED="$(echo "$ACTIVATE_LIST" | tr ',' ' ')"
 
+# Every name given to --activate must be a skill shipped in skills/.
+# A misspelt name would otherwise be ignored without a word, so stop
+# here, before preflight and before anything is copied.
+for n in $ACTIVATE_SPACED; do
+  case "$n" in
+    */*|.|..) valid=0 ;;
+    *) if [ -d "$SOURCE_DIR/skills/$n" ]; then valid=1; else valid=0; fi ;;
+  esac
+  if [ "$valid" = "0" ]; then
+    echo "--activate: unknown skill '$n' (no such directory in $SOURCE_DIR/skills/); nothing was installed" >&2
+    exit 2
+  fi
+done
+
 # --- Preflight -------------------------------------------------------------
 echo "== Preflight =="
 echo "platform: $(uname -s) $(uname -m)   workspace: $WS   mode: $MODE"
@@ -122,10 +140,18 @@ if [ "$(uname -s)" = "Darwin" ]; then
     CONFLICTS=$((CONFLICTS+1))
   fi
 else
-  if crontab -l >/dev/null 2>&1; then
-    N=$(crontab -l 2>/dev/null | grep -cv '^#')
-    echo "scheduled: crontab already holds $N entries — this pack adds none; any skill proposing a schedule needs your own jobs review first"
-    CONFLICTS=$((CONFLICTS+1))
+  if command -v crontab >/dev/null 2>&1 && crontab -l >/dev/null 2>&1; then
+    # Count active entries only: comments and blank lines are not jobs.
+    # grep -c exits 1 when it counts 0, which set -e / pipefail would
+    # turn into a silent exit, so a zero count is tolerated explicitly.
+    N=$(crontab -l 2>/dev/null | grep -cvE '^[[:space:]]*(#|$)' || true)
+    N=${N:-0}
+    if [ "$N" != "0" ]; then
+      echo "scheduled: crontab already holds $N entries — this pack adds none; any skill proposing a schedule needs your own jobs review first"
+      CONFLICTS=$((CONFLICTS+1))
+    else
+      echo "scheduled: crontab exists but holds no active entries"
+    fi
   fi
 fi
 echo "preflight: $CONFLICTS existing-system item(s) found — all are reported, none are modified by this installer"
@@ -136,7 +162,13 @@ DISCOVERABLE=""; HELD_BACK=""
 for d in "$SOURCE_DIR"/skills/*/; do
   name="$(basename "$d")"
   case "$MODE" in
-    files-only) HELD_BACK="$HELD_BACK $name" ;;
+    files-only)
+      if in_list "$name" "$ACTIVATE_SPACED"; then
+        DISCOVERABLE="$DISCOVERABLE $name"
+      else
+        HELD_BACK="$HELD_BACK $name"
+      fi
+      ;;
     activate) DISCOVERABLE="$DISCOVERABLE $name" ;;
     discoverable)
       if in_list "$name" "$OPTIN_SKILLS"; then
