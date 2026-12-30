@@ -10,9 +10,30 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 fail() { echo "test-install FAIL: $1" >&2; exit 1; }
 
+# A fake crontab goes first on PATH so no run ever reads the real one.
+# It answers only `crontab -l`: it prints $FAKE_CRONTAB if that file
+# exists, and otherwise fails the way crontab does with no crontab.
+mkdir -p "$TMP/fakebin"
+cat > "$TMP/fakebin/crontab" <<'EOF'
+#!/usr/bin/env bash
+[ "${1:-}" = "-l" ] || { echo "fake crontab: only -l is supported" >&2; exit 1; }
+if [ -n "${FAKE_CRONTAB:-}" ] && [ -f "$FAKE_CRONTAB" ]; then cat "$FAKE_CRONTAB"; exit 0; fi
+echo "no crontab for user" >&2; exit 1
+EOF
+chmod +x "$TMP/fakebin/crontab"
+export PATH="$TMP/fakebin:$PATH"
+export FAKE_CRONTAB="$TMP/no-such-crontab"
+
 run_install() { # $1 = label, rest = args
   local label="$1"; shift
   HOME="$TMP/$label" MUSE_WORKSPACE="$TMP/$label/workspace" bash "$SRC/install.sh" "$@"
+}
+
+# Runs the installer with stdout+stderr captured in OUT and the exit
+# code in RC, so a failing run can be asserted on instead of aborting.
+run_capture() {
+  RC=0
+  OUT="$(run_install "$@" 2>&1)" || RC=$?
 }
 
 # Seed an "existing system": identity file, foundation-style config,
@@ -62,5 +83,65 @@ echo "--- preflight only ---"
 seed e
 OUT="$(run_install e --preflight)"
 [ ! -e "$TMP/e/workspace/custom-skills" ] && [ ! -e "$TMP/e/workspace/skills" ] || fail "preflight: files were copied"
+
+echo "--- crontab: only comments (Linux path) ---"
+if [ "$(uname -s)" != "Darwin" ]; then
+  printf '# only a comment\n' > "$TMP/crontab-comments"
+  FAKE_CRONTAB="$TMP/crontab-comments" run_capture f --dry-run
+  [ "$RC" = "0" ] || fail "crontab comments-only: exit $RC, output: $OUT"
+  echo "$OUT" | grep -q "^dry run:" || fail "crontab comments-only: installer stopped before the plan"
+  echo "$OUT" | grep -q "crontab already holds" && fail "crontab comments-only: comment counted as an entry"
+  echo "$OUT" | grep -q "preflight: 0 existing-system" || fail "crontab comments-only: should count as zero items"
+
+  echo "--- crontab: exists but empty ---"
+  : > "$TMP/crontab-empty"
+  FAKE_CRONTAB="$TMP/crontab-empty" run_capture g --dry-run
+  [ "$RC" = "0" ] || fail "crontab empty: exit $RC, output: $OUT"
+  echo "$OUT" | grep -q "^dry run:" || fail "crontab empty: installer stopped before the plan"
+
+  echo "--- crontab: comments, blank line and one job, full install ---"
+  printf '# header\n\n0 3 * * * /bin/true\n  # indented comment\n' > "$TMP/crontab-one"
+  FAKE_CRONTAB="$TMP/crontab-one" run_capture h
+  [ "$RC" = "0" ] || fail "crontab one job: exit $RC, output: $OUT"
+  echo "$OUT" | grep -q "crontab already holds 1 entries" || fail "crontab one job: expected exactly 1 entry reported"
+  echo "$OUT" | grep -q "discovery test:" || fail "crontab one job: install did not reach the discovery test"
+
+  echo "--- crontab: none at all ---"
+  run_capture i --dry-run
+  [ "$RC" = "0" ] || fail "no crontab: exit $RC"
+  echo "$OUT" | grep -q "^scheduled:" && fail "no crontab: should report no schedule line"
+else
+  echo "(skipped: crontab preflight only runs on non-Darwin)"
+fi
+
+echo "--- files-only + --activate (dry run) ---"
+run_capture j --mode files-only --activate goal --dry-run
+[ "$RC" = "0" ] || fail "files-only --activate dry run: exit $RC"
+echo "$OUT" | grep -q "^dry run: discoverable: goal |" || fail "files-only --activate: goal not listed as the only discoverable skill"
+
+echo "--- files-only + --activate (install) ---"
+seed k
+run_capture k --mode files-only --activate goal,ship
+[ "$RC" = "0" ] || fail "files-only --activate: exit $RC, output: $OUT"
+[ -f "$TMP/k/workspace/custom-skills/goal/SKILL.md" ] || fail "files-only --activate: goal not discoverable"
+[ -f "$TMP/k/workspace/custom-skills/ship/SKILL.md" ] || fail "files-only --activate: ship not discoverable"
+[ "$(ls "$TMP/k/workspace/custom-skills" | sort | tr '\n' ' ')" = "goal ship " ] || \
+  fail "files-only --activate: custom-skills must hold only the named skills"
+[ -f "$TMP/k/workspace/skills/decompile/SKILL.md" ] || fail "files-only --activate: other skills must stay in the library"
+[ ! -e "$TMP/k/workspace/skills/goal" ] || fail "files-only --activate: goal must not also be filed as library"
+echo "$OUT" | grep -q "discovery test: 2/2" || fail "files-only --activate: discovery test should cover the 2 named skills"
+
+echo "--- --activate with an unknown name ---"
+for args in "--activate gaol" "--mode files-only --activate gaol" "--activate goal,gaol" "--mode activate --activate gaol"; do
+  label="bad$RANDOM"
+  # shellcheck disable=SC2086
+  run_capture "$label" $args
+  [ "$RC" = "2" ] || fail "unknown --activate ($args): expected exit 2, got $RC"
+  echo "$OUT" | grep -q "gaol" || fail "unknown --activate ($args): message must name the bad value"
+  [ ! -e "$TMP/$label/workspace" ] && [ ! -e "$TMP/$label/SOUL.md" ] || \
+    fail "unknown --activate ($args): files were copied before the error"
+done
+run_capture badpath --activate ../skills
+[ "$RC" = "2" ] || fail "unknown --activate (path): expected exit 2, got $RC"
 
 echo "test-install: ALL PASS"
